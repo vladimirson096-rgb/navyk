@@ -12,7 +12,9 @@ export function db(): Sql {
   if (globalThis.__navykSql) return globalThis.__navykSql;
   if (!env.DATABASE_URL) throw new Error("DATABASE_URL is not set");
   const isLocal = /@(localhost|127\.0\.0\.1)[:/]/.test(env.DATABASE_URL);
-  globalThis.__navykSql = postgres(env.DATABASE_URL, {
+  // postgres.js не понимает channel_binding из строки Neon — убираем параметр
+  const url = env.DATABASE_URL.replace(/([?&])channel_binding=[^&]*&?/, "$1").replace(/[?&]$/, "");
+  globalThis.__navykSql = postgres(url, {
     ssl: isLocal ? false : "require",
     max: process.env.VERCEL ? 1 : 5,
     idle_timeout: 20,

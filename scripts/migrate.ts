@@ -13,7 +13,7 @@ if (!url) {
   process.exit(1);
 }
 const local = /@(localhost|127\.0\.0\.1)[:/]/.test(url);
-const sql = postgres(url, { ssl: local ? false : "require", max: 1, prepare: false });
+const sql = postgres(url.replace(/([?&])channel_binding=[^&]*&?/, "$1").replace(/[?&]$/, ""), { ssl: local ? false : "require", max: 1, prepare: false });
 const ddl = readFileSync(join(process.cwd(), "db", "schema.sql"), "utf8");
 sql
   .unsafe(ddl)
