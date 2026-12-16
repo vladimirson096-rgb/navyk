@@ -4,7 +4,7 @@ export const env = {
   AUTH_SECRET: process.env.AUTH_SECRET ?? "dev-insecure-secret-change-me-please-32chars",
   APP_URL: (process.env.APP_URL ?? process.env.NEXT_PUBLIC_APP_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")).replace(/\/$/, ""),
   GEMINI_API_KEY: process.env.GEMINI_API_KEY ?? "",
-  GEMINI_MODEL: process.env.GEMINI_MODEL ?? "gemini-2.5-flash-lite",
+  GEMINI_MODEL: process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite",
   GEMINI_BASE_URL: (process.env.GEMINI_BASE_URL ?? "https://generativelanguage.googleapis.com").replace(/\/$/, ""),
   GROQ_BASE_URL: (process.env.GROQ_BASE_URL ?? "https://api.groq.com/openai/v1").replace(/\/$/, ""),
   GROQ_API_KEY: process.env.GROQ_API_KEY ?? "",
